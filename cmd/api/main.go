@@ -2,9 +2,12 @@ package main
 
 import (
 	"SubscriptionTracker/internal/config"
-	"fmt"
+	"SubscriptionTracker/internal/handler"
+	"SubscriptionTracker/internal/repository"
+	"SubscriptionTracker/internal/service"
 	"log"
 
+	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 )
 
@@ -18,5 +21,20 @@ func main(){
 	if db == nil {
 		log.Fatal("database tidak ditemukan")
 	}
-	fmt.Println("Aplikasi berhasil berjalan dan database siap digunakan")
+
+	authRepo := repository.NewAuthRepository(db)
+	authService := service.NewAuthService(authRepo)
+	authHandler := handler.NewAuthHandler(authService)
+
+	r := gin.Default()
+
+	authRoutes := r.Group("/api/auth")
+	{
+		authRoutes.POST("/register", authHandler.Register)
+		authRoutes.POST("/login", authHandler.Login)
+		authRoutes.POST("/logout", authHandler.Logout)
+	}
+
+	log.Println("Server berjalan di http://localhost:8080")
+	r.Run(":8080")
 }
