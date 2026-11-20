@@ -65,7 +65,7 @@ func (r *transactionRepository) CreateTransaction(tx *model.Transaction) error {
 
 func (r *transactionRepository) GetTransactionByUser(userID uint, txType string) ([]model.Transaction, error){
 	var transactions []model.Transaction
-	query := r.db.Preload("Category").Where("user_id = ?", userID)
+	query := r.db.Preload("User").Preload("Category").Where("user_id = ?", userID)
 
 	if txType != "" {
 		query = query.Where("type = ?", txType)
