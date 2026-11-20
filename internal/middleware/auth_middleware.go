@@ -10,7 +10,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-func authMiddleware(authRepo repository.AuthRepository) gin.HandlerFunc{
+func AuthMiddleware(authRepo repository.AuthRepository) gin.HandlerFunc{
 	return func(c *gin.Context){
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer "){

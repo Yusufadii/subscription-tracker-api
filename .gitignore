@@ -16,3 +16,5 @@ pgdata/
 .idea/
 .DS_Store
 Thumbs.db
+
+AGENTS.MD
