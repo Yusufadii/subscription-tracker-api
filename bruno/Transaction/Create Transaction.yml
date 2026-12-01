@@ -1,0 +1,28 @@
+info:
+  name: Create Transaction
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/transactions"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": 2,
+        "title": "Netflix Premium",
+        "amount": 186000,
+        "type": "expense",
+        "transaction_date": "2026-11-19"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

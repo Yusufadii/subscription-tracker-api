@@ -1,0 +1,6 @@
+name: Local
+variables:
+  - name: base_url
+    value: http://localhost:8080
+  - name: token
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkaUBleGFtcGxlLmNvbSIsImV4cCI6MTc5NTI0ODM4OCwidXNlcl9pZCI6MX0.44OYAP9JGRrq8llEVgS6AZ-DYAHro3KMVkip4gYpQ8g
